@@ -1,0 +1,574 @@
+/* MULTIMODEL ATTANDANCE SYSTEM
+   Cross-device responsive stylesheet */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    max-width: 100%;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    width: 100%;
+    min-width: 0;
+}
+
+#root {
+    width: 100%;
+    min-width: 0;
+    min-height: 100vh;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+    -webkit-tap-highlight-color: transparent;
+}
+
+img,
+video,
+canvas {
+    max-width: 100%;
+}
+
+.dashboard,
+.main-content,
+.content,
+.panel,
+.metric-card,
+.recharts-responsive-container {
+    min-width: 0;
+}
+
+.main-content,
+.content {
+    max-width: 100%;
+}
+
+.recharts-responsive-container {
+    max-width: 100%;
+}
+
+.table-wrapper,
+.table-container,
+.table-scroll,
+[class$="-table-wrapper"],
+[class$="-table-container"] {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+input,
+textarea,
+select {
+    max-width: 100%;
+    min-width: 0;
+}
+
+button {
+    touch-action: manipulation;
+}
+
+.sidebar {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.sidebar nav {
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.session-row span,
+.info-row,
+.metric-card,
+.notice {
+    overflow-wrap: anywhere;
+}
+
+.mobile-sidebar-backdrop {
+    display: none;
+}
+
+
+/* ===========================================
+   TABLETS AND SMALL LAPTOPS
+   =========================================== */
+
+@media screen and (max-width: 1200px) {
+
+    .metrics-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .charts-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .system-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .panel,
+    .metric-card {
+        min-width: 0;
+    }
+}
+
+
+/* ===========================================
+   MOBILE AND TABLET
+   =========================================== */
+
+@media screen and (max-width: 900px) {
+
+    .dashboard {
+        display: block !important;
+        width: 100% !important;
+    }
+
+    .sidebar {
+        position: fixed !important;
+        top: 0;
+        bottom: 0;
+        left: 0;
+
+        width: min(290px, 86vw) !important;
+        height: 100dvh;
+
+        z-index: 1001;
+
+        transform: translateX(-110%);
+        transition: transform 0.25s ease;
+
+        overflow-y: auto;
+        visibility: hidden;
+    }
+
+    .sidebar.sidebar-open {
+        transform: translateX(0);
+        visibility: visible;
+    }
+
+    .mobile-sidebar-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+
+        width: 100%;
+        height: 100%;
+
+        z-index: 1000;
+
+        background: rgba(15, 23, 42, 0.55);
+
+        border: 0;
+        border-radius: 0;
+    }
+
+    .main-content {
+        margin: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    .menu-button {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+
+        width: 44px;
+        height: 44px;
+
+        flex-shrink: 0;
+    }
+
+    .topbar {
+        width: 100%;
+        padding: 10px 14px !important;
+
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .header-title {
+        min-width: 0;
+        flex: 1;
+        gap: 8px;
+    }
+
+    .header-title span {
+        font-size: 13px;
+        overflow-wrap: anywhere;
+    }
+
+    .connection {
+        max-width: 100%;
+        font-size: 11px !important;
+    }
+
+    .content {
+        padding: 16px !important;
+        width: 100%;
+    }
+
+    .page-heading {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .metrics-grid,
+    .system-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr)) !important;
+
+        gap: 12px !important;
+    }
+
+    .charts-grid {
+        grid-template-columns:
+            minmax(0, 1fr) !important;
+    }
+
+    .metric-card {
+        padding: 14px !important;
+    }
+
+    .metric-card h2 {
+        font-size: 24px !important;
+    }
+
+    .panel {
+        padding: 14px !important;
+    }
+
+    .session-control-panel {
+        padding: 16px !important;
+    }
+
+    .session-control-heading {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .session-buttons {
+        flex-wrap: wrap;
+    }
+
+    .start-button,
+    .stop-button {
+        min-height: 44px;
+    }
+
+    .camera-placeholder {
+        min-height: 180px !important;
+    }
+
+    video,
+    canvas {
+        max-width: 100%;
+        object-fit: contain;
+    }
+
+    .ta-quick-grid {
+        grid-template-columns:
+            minmax(0, 1fr) !important;
+    }
+
+    .ta-header-actions {
+        flex-wrap: wrap;
+    }
+
+    .ta-message-content {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .ta-input-form {
+        min-width: 0;
+        gap: 8px;
+    }
+
+    .ta-input-form textarea,
+    .ta-input-form input {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .ta-chat {
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    /* Responsive management and report forms */
+
+    [class$="-form-grid"],
+    [class$="-filters-grid"],
+    [class$="-details-grid"] {
+        grid-template-columns:
+            minmax(0, 1fr) !important;
+    }
+
+    [class$="-header-actions"],
+    [class$="-button-group"],
+    [class$="-actions-row"],
+    [class$="-toolbar"] {
+        flex-wrap: wrap !important;
+    }
+
+    [class$="-modal"],
+    [class$="-modal-content"],
+    [class$="-dialog"] {
+        max-width: calc(100vw - 24px);
+        max-height: 90dvh;
+        overflow-y: auto;
+    }
+
+    table {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    th,
+    td {
+        white-space: nowrap;
+    }
+
+    input:not([type="checkbox"]):not([type="radio"]),
+    select,
+    textarea {
+        font-size: 16px !important;
+    }
+}
+
+
+/* ===========================================
+   SMALL MOBILE PHONES
+   =========================================== */
+
+@media screen and (max-width: 480px) {
+
+    .content {
+        padding: 10px !important;
+    }
+
+    .topbar {
+        padding: 8px 10px !important;
+    }
+
+    .page-heading {
+        flex-direction: column;
+        align-items: stretch !important;
+    }
+
+    .page-heading h1 {
+        font-size: 23px !important;
+    }
+
+    .metrics-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr)) !important;
+
+        gap: 8px !important;
+    }
+
+    .metric-card {
+        padding: 10px !important;
+    }
+
+    .metric-card h2 {
+        font-size: 22px !important;
+    }
+
+    .metric-card p,
+    .metric-card span {
+        font-size: 11px;
+    }
+
+    .panel {
+        padding: 12px !important;
+    }
+
+    .system-grid {
+        grid-template-columns:
+            minmax(0, 1fr) !important;
+    }
+
+    .session-buttons {
+        flex-direction: column;
+    }
+
+    .start-button,
+    .stop-button {
+        width: 100%;
+    }
+
+    .session-control-panel {
+        padding: 12px !important;
+    }
+
+    .info-row {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .camera-placeholder {
+        min-height: 160px !important;
+    }
+
+    .nav-item {
+        min-height: 44px;
+    }
+
+    .connection {
+        white-space: normal;
+    }
+}
+
+@media screen and (max-width: 340px) {
+
+    .metrics-grid {
+        grid-template-columns:
+            minmax(0, 1fr) !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sidebar {
+        transition: none !important;
+    }
+}
+/* ==========================================
+   MOBILE INPUT AND DROPDOWN FIX
+   ========================================== */
+
+@media screen and (max-width: 900px) {
+
+    /* Input fields */
+
+    input,
+    select,
+    textarea {
+        box-sizing: border-box !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    select {
+        width: 100% !important;
+        min-height: 44px;
+        font-size: 16px !important;
+        text-overflow: ellipsis;
+    }
+
+    /* Form containers */
+
+    form,
+    fieldset,
+    .form-group,
+    .input-group,
+    .select-wrapper,
+    .select-container {
+        min-width: 0 !important;
+        max-width: 100% !important;
+    }
+
+    /* Custom dropdown menus */
+
+    .dropdown,
+    .dropdown-menu,
+    .dropdown-content,
+    .select-menu,
+    .select-options,
+    [role="listbox"],
+    [role="menu"] {
+        box-sizing: border-box !important;
+
+        min-width: 0 !important;
+
+        max-width: calc(100vw - 24px) !important;
+
+        max-height: 45dvh;
+
+        overflow-x: hidden;
+
+        overflow-y: auto;
+
+        overscroll-behavior: contain;
+
+        white-space: normal !important;
+    }
+
+    .dropdown-item,
+    .select-option,
+    [role="option"],
+    [role="menuitem"] {
+        max-width: 100%;
+        white-space: normal !important;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+        min-height: 44px;
+    }
+
+    /* Slider input */
+
+    input[type="range"] {
+        display: block;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin-inline: 0;
+    }
+
+    /* Date and time input */
+
+    input[type="date"],
+    input[type="time"],
+    input[type="datetime-local"] {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    /* Prevent form containers expanding */
+
+    .content form > *,
+    .panel form > *,
+    .session-control-panel > * {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    /* Responsive session selection */
+
+    .session-selector,
+    .session-selector select,
+    .session-selector input {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+    }
+}
+

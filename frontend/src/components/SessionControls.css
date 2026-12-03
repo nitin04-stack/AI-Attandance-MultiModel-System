@@ -1,0 +1,223 @@
+/* ACADEMIC LIVE SESSION */
+
+.academic-live-session {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+    color: #0f172a;
+}
+
+.als-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.als-header h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 24px;
+    margin: 0 0 8px;
+}
+
+.als-header h2 svg {
+    color: #2563eb;
+}
+
+.als-header p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.als-status {
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.als-status-live {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.als-status-idle {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.als-control-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 22px;
+}
+
+.als-control-card h3 {
+    margin: 0 0 20px;
+    font-size: 19px;
+    color: #0f172a;
+}
+
+.als-session-details {
+    display: grid;
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.als-session-details > div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    min-width: 0;
+}
+
+.als-session-details svg {
+    color: #2563eb;
+    flex-shrink: 0;
+}
+
+.als-session-details small {
+    display: block;
+    color: #64748b;
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.als-session-details strong {
+    color: #334155;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.als-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.als-buttons button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 24px;
+    border: none;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.als-start {
+    color: #ffffff;
+    background: #16a34a;
+}
+
+.als-start:hover {
+    background: #15803d;
+}
+
+.als-stop {
+    color: #ffffff;
+    background: #dc2626;
+}
+
+.als-stop:hover {
+    background: #b91c1c;
+}
+
+.als-buttons button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.als-hint {
+    color: #64748b;
+    font-size: 13px;
+    margin: 15px 0 0;
+    line-height: 1.7;
+}
+
+.als-error {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    margin-top: 15px;
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+    background: #fee2e2;
+    color: #b91c1c;
+    font-size: 13px;
+}
+
+.als-review {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    color: #92400e;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.als-review p {
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+.als-review small {
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.als-footer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px;
+    color: #64748b;
+    background: #f1f5f9;
+    border-radius: 9px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.academic-live-session .session-selector {
+    margin-bottom: 0;
+}
+
+@media (max-width: 800px) {
+
+    .als-session-details {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 500px) {
+
+    .als-header {
+        flex-wrap: wrap;
+    }
+
+    .als-header h2 {
+        font-size: 20px;
+    }
+
+    .als-buttons button {
+        flex: 1;
+    }
+}

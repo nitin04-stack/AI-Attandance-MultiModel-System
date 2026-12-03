@@ -1,0 +1,98 @@
+.mg-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.mg-edit,
+.mg-delete {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.mg-edit {
+    color: #1d4ed8;
+    background: #eff6ff;
+    border-color: #bfdbfe;
+}
+
+.mg-delete {
+    color: #b91c1c;
+    background: #fee2e2;
+    border-color: #fecaca;
+}
+
+.mg-edit:hover {
+    background: #dbeafe;
+}
+
+.mg-delete:hover {
+    background: #fecaca;
+}
+
+.mg-edit:disabled,
+.mg-delete:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.mg-list-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px;
+    margin-bottom: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    gap: 15px;
+}
+
+.mg-transfer {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+.mg-transfer button {
+    margin-top: 12px;
+}
+
+.mg-correction {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 22px;
+    color: #0f172a;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+}
+
+.mg-correction textarea,
+.mg-correction select {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc !important;
+    color: #0f172a !important;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 14px;
+}
+
+.mg-correction textarea {
+    min-height: 90px;
+    resize: vertical;
+}
